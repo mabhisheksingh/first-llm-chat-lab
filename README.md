@@ -1,49 +1,76 @@
-# LangChain First App
+# LLM Chat Lab
 
-This is a starter project to help you learn LangChain.
+A modular, open-source chat lab for experimenting with Large Language Models (LLMs), embeddings, and vector databases. Built for rapid prototyping and research.
 
-## Structure
-- `main.py`: Entry point. Runs a simple LangChain example with OpenAI.
-- `app/`: Directory for your future modules and code.
-- `requirements.txt`: Python dependencies.
-- `README.md`: This file.
+## Prerequisites
+
+- **Python 3.8+**
+- **Docker** (for Milvus vector DB)
+- **Ollama** (for running open-source LLMs locally)
+- **Git**
 
 ## Setup
-1. (Optional) Create and activate a virtual environment:
-   ```sh
-   python3 -m venv .venv
-   source .venv/bin/activate
+
+1. **Clone the repository:**
+   ```bash
+   git clone git@github.com:mabhisheksingh/first-llm-chat-lab.git
+   cd first-llm-chat-lab
    ```
-2. Install dependencies:
-   ```sh
-   pip install -r requirements.txt
+2. **Install Python dependencies:**
+   - With pip:
+     ```bash
+     pip install -r requirements.txt
+     ```
+   - Or with pipenv:
+     ```bash
+     pipenv install
+     ```
+3. **Configure Environment:**
+   - Copy `examples.env` to `.env` and fill in your secrets/configs:
+     ```bash
+     cp examples.env .env
+     # Edit .env as needed
+     ```
+
+4. **Start Milvus (Vector DB):**
+   ```bash
+   docker compose -f milvus-standalone-docker-compose.yml up -d
    ```
-3. Set your OpenAI API key in a `.env` file or as an environment variable:
-   ```sh
-   echo "OPENAI_API_KEY=your-key-here" > .env
-   ```
-4. Run the app:
-   ```sh
+
+5. **Run Ollama:**
+   - Install Ollama from https://ollama.com/
+   - Pull your desired open-source model (e.g. llama3):
+     ```bash
+     ollama pull llama3
+     ollama run llama3
+     ```
+
+6. **Run the Application:**
+   ```bash
    python main.py
+   # or use your preferred runner
    ```
 
-## LLM Chat Lab: Open Source Model with Ollama & Milvus
+## Project Structure
 
-This project uses an open source LLM served via [Ollama](https://ollama.com/). Please refer to the `.env` file for model configuration and environment variables.
+- `app/` - Main application code
+- `app/chats/` - Chat logic, model runners
+- `app/milvus_example/` - Milvus DB integration examples
+- `app/prompts/` - Prompt templates
+- `volumes/` - Docker volumes for Milvus and MinIO
+- `.env` - Your local environment variables (not committed)
+- `examples.env` - Example environment file (safe to share)
 
-### Vector Database
-- Uses [Milvus](https://milvus.io/) as the vector database.
-- Milvus is run using Docker images (see `milvus-standalone-docker-compose.yml`).
+## Features
+- Open-source LLM integration via Ollama
+- Vector search with Milvus
+- Easy environment/config management
+- Dockerized vector DB setup
 
-### Quick Start
-- Ensure Docker is running.
-- Start Milvus with:
-  ```bash
-  docker compose -f milvus-standalone-docker-compose.yml up -d
-  ```
-- Configure your LLM and environment in `.env`.
-- Start the app as per your requirements.
+---
 
-## Next Steps
-- Try changing the prompt in `main.py`.
-- Explore LangChain documentation: https://python.langchain.com/
+**Note:** Never commit secrets or credentials. Use `.env` for local secrets, and `examples.env` for sharing config structure.
+
+---
+
+For issues or contributions, open a PR or issue on GitHub.
