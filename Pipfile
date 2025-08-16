@@ -1,0 +1,30 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+huggingface-hub = "*"
+groq = "*"
+requests = "*"
+langchain-google-genai = "*"
+torch = "*"
+langchain-text-splitters = "*"
+langgraph = "*"
+pypdf = "*"
+sentence-transformers = "*"
+python-dotenv = "*"
+langchain = "*"
+langchain-community = "*"
+langchain-milvus = "*"
+langchain-ollama = "*"
+langchain-huggingface = "*"
+pymilvus = "*"
+reportlab = "*"
+
+[dev-packages]
+notebook = "*"
+
+[requires]
+python_version = "3.11"
+python_full_version = "3.11.9"
