@@ -1,13 +1,13 @@
 import time
-from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
-from .processed_tracker import ProcessedFileTracker
+from watchdog.observers import Observer
 
 class DataFolderWatcher(FileSystemEventHandler):
     """
     Watches a folder for file creation and modification events and triggers a callback.
     Follows SRP: Only handles file system events and delegates processing to the callback.
     """
+
     def __init__(self, folder_path, callback):
         self.folder_path = folder_path
         self.callback = callback
@@ -20,11 +20,13 @@ class DataFolderWatcher(FileSystemEventHandler):
         if not event.is_directory:
             self.callback(event.src_path)
 
+
 class FolderWatcherService:
     """
     Handles the lifecycle of the Observer.
     Follows SRP: Only manages starting and stopping the observer.
     """
+
     def __init__(self, folder_path, callback):
         self.event_handler = DataFolderWatcher(folder_path, callback)
         self.observer = Observer()
@@ -43,6 +45,7 @@ class FolderWatcherService:
     def stop(self):
         self.observer.stop()
         self.observer.join()
+
 
 def start_watching(folder_path, callback):
     """

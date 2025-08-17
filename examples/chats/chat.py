@@ -1,9 +1,11 @@
+import os
+
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
-import os
 
 # Load environment variables from the .env file
 load_dotenv()
+
 
 def chat():
     """
@@ -15,7 +17,9 @@ def chat():
     api_key = os.getenv("GOOGLE_API_KEY")  # Get API key from environment
     if not api_key:
         api_key = input("Enter your Google Gemini API key: ")  # Prompt if not found
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", google_api_key=api_key)  # Initialize Gemini model
+    llm = ChatGoogleGenerativeAI(
+        model="gemini-2.5-flash", google_api_key=api_key
+    )  # Initialize Gemini model
     print("Welcome to Gemini Chat! Type 'exit' to quit.")
     while True:
         user_input = input("You: ")  # Get user input
@@ -23,6 +27,7 @@ def chat():
             break
         response = llm.invoke(user_input)  # Get model response
         print("Gemini:", response)  # Print response
+
 
 if __name__ == "__main__":
     chat()  # Run the chat app if this file is executed directly

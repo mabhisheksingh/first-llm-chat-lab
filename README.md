@@ -102,6 +102,43 @@ This modular design makes it easy to:
 
 If you're new, start with `app/main.py` and look at `app/utils/embedding_factory.py` to see how file types, models, and collections are mapped!
 
+## Code Quality & Static Analysis
+
+This project uses several tools to ensure code quality and consistency, similar to Spotless/Sonar for Java/Spring Boot:
+
+- **black**: Auto-formats Python code.
+- **isort**: Sorts imports automatically.
+- **flake8**: Linting for style and some errors.
+- **pylint**: Advanced linting and code smell detection.
+- **bandit**: Security static analysis.
+- **mypy**: Type checking (Python type hints).
+
+## How to Run
+
+All tools are available via pipenv:
+
+```sh
+# Format code with black
+pipenv run black .
+
+# Sort imports
+pipenv run isort .
+
+# Lint with flake8
+pipenv run flake8 .
+
+# Lint with pylint
+pipenv run pylint app/
+
+# Security check with bandit
+pipenv run bandit -r app/
+
+# Type check with mypy
+pipenv run mypy app/
+```
+
+You can add these as pre-commit hooks or run them in CI for automated checks.
+
 ## Embedding and Collection Utilities
 
 All embedding model and collection lookups are handled by `TypeCollectionRegistry` in `app/utils/embedding_factory.py`.
