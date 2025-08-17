@@ -8,7 +8,7 @@ from langchain_ollama import ChatOllama
 from langchain.chains import RetrievalQA
 from langchain_huggingface import HuggingFaceEmbeddings
 
-# Setup logging
+# Setup loggingexit
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
