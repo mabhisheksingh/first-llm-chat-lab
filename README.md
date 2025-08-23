@@ -7,6 +7,9 @@ A modular, open-source chat lab for experimenting with Large Language Models (LL
 - **Python 3.8+**
 - **Docker** (for Milvus vector DB)
 - **Ollama** (for running open-source LLMs locally)
+    - Example model: `deepseek-r1:7b` (or any other supported model)
+- **Text Embedding Model**
+    - Example: `sentence-transformers/all-MiniLM-L6-v2` (or set your preferred embedding model in `.env`)
 - **Git**
 
 ## Setup
