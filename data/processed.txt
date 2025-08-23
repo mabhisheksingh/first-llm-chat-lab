@@ -1,0 +1,3 @@
+/Users/abhishek/PycharmProjects/llm-chat-lab/data/caste_certificate.pdf
+/Users/abhishek/PycharmProjects/llm-chat-lab/data/board_certificate.pdf
+/Users/abhishek/PycharmProjects/llm-chat-lab/data/processed.txt

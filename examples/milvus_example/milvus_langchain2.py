@@ -1,18 +1,19 @@
-from dotenv import load_dotenv
-import os
 import logging
+import os
 import sys
+
+from dotenv import load_dotenv
+from langchain.chains import RetrievalQA
 from langchain_community.document_loaders.pdf import PyPDFLoader
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_milvus import Milvus
 from langchain_ollama import ChatOllama
-from langchain.chains import RetrievalQA
-from langchain_huggingface import HuggingFaceEmbeddings
 
-# Setup logging
+# Setup loggingexit
 logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s',
-    handlers=[logging.StreamHandler(sys.stdout)]
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    handlers=[logging.StreamHandler(sys.stdout)],
 )
 logger = logging.getLogger(__name__)
 
@@ -45,7 +46,9 @@ client = Milvus(
 pdf_path = "./file.pdf"
 if not os.path.isfile(pdf_path):
     logger.error(f"PDF file '{pdf_path}' not found. Please provide a valid PDF file.")
-    raise FileNotFoundError(f"PDF file '{pdf_path}' not found. Please provide a valid PDF file.")
+    raise FileNotFoundError(
+        f"PDF file '{pdf_path}' not found. Please provide a valid PDF file."
+    )
 loader = PyPDFLoader(pdf_path)
 try:
     data = loader.load()
@@ -73,7 +76,9 @@ except Exception as e:
     sys.exit(1)
 
 retriever = client.as_retriever()
-qa = RetrievalQA.from_chain_type(llm=llm, retriever=retriever, return_source_documents=True)
+qa = RetrievalQA.from_chain_type(
+    llm=llm, retriever=retriever, return_source_documents=True
+)
 query = "What is the objective of this document?"
 try:
     response = qa.invoke({"query": query})
@@ -86,3 +91,31 @@ except Exception as e:
 # To address torch/transformers FutureWarning:
 # - Update 'transformers' and 'torch' to the latest version using pip.
 # - If you control model code, update it to not use 'encoder_attention_mask'.
+
+import readline  # Optional: for better CLI input experience
+
+
+def main():
+    print("\nType your question and press Enter (type 'exit' to quit):")
+    while True:
+        try:
+            user_query = input("\nYour question: ").strip()
+            if user_query.lower() in ("exit", "quit"):  # Exit condition
+                print("Exiting Q&A. Goodbye!")
+                break
+            if not user_query:
+                print("Please enter a question or type 'exit' to quit.")
+                continue
+            response = qa.invoke({"query": user_query})
+            print(f"\nAnswer: {response['result']}")
+            # Optionally show sources:
+            # print(f"Sources: {response['source_documents']}")
+        except KeyboardInterrupt:
+            print("\nExiting Q&A. Goodbye!")
+            break
+        except Exception as e:
+            print(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,7 @@
-from pymilvus import MilvusClient
-from dotenv import load_dotenv
 import os
-from pymilvus import model
+
+from dotenv import load_dotenv
+from pymilvus import MilvusClient, model
 
 # Load environment variables from .env if present
 load_dotenv()
@@ -11,9 +11,7 @@ milvus_url = os.getenv("MILVUS_URL", "http://localhost:19530")
 default_collection = "demo_collection"
 
 # For Milvus Standalone/Server (default host and port)
-client = MilvusClient(
-    uri=milvus_url  # Change host/port if needed
-)
+client = MilvusClient(uri=milvus_url)  # Change host/port if needed
 
 print("Connected to Milvus Server")
 print("List of Collections: before creation : ", client.list_collections())
@@ -24,7 +22,9 @@ if client.has_collection(collection_name=default_collection):
     # client.drop_collection(collection_name=default_collection)
 else:
     print("Collection does not exist. Creating a new collection...")
-    client.create_collection(collection_name=default_collection, dimension=768, metric_type="L2")
+    client.create_collection(
+        collection_name=default_collection, dimension=768, metric_type="L2"
+    )
 
 print("List of Collections: after creation : ", client.list_collections())
 
@@ -83,5 +83,3 @@ print("Deleting collection...")
 res = client.drop_collection(collection_name=default_collection)
 
 print(res)
-
-

@@ -1,3 +1,5 @@
+pypdf2
+watchdog
 huggingface-hub
 groq
 requests

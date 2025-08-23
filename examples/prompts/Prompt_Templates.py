@@ -13,16 +13,18 @@ Environment:
 References:
 - https://python.langchain.com/docs/concepts/prompt_templates/#string-prompttemplates
 """
+
 print("Starting Ollama...")
-from langchain_ollama import ChatOllama
+import os
+
 from dotenv import load_dotenv
-from langchain_core.prompts import PromptTemplate
 from langchain_core.prompts import (
     ChatPromptTemplate,
+    HumanMessagePromptTemplate,
+    PromptTemplate,
     SystemMessagePromptTemplate,
-    HumanMessagePromptTemplate
 )
-import os
+from langchain_ollama import ChatOllama
 
 # Load environment variables from the .env file
 load_dotenv()
@@ -39,8 +41,12 @@ print("LLM Response :", llm_response)
 
 # Example 2: Using ChatPromptTemplate (multi-message prompt)
 message_template = [
-    SystemMessagePromptTemplate.from_template("You are a jarvis Abhishek Personal assistant. You are a helpful assistant that helps people find information. about me."),
-    HumanMessagePromptTemplate.from_template("{name} Tell me about your objective and what you want to do")
+    SystemMessagePromptTemplate.from_template(
+        "You are a jarvis Abhishek Personal assistant. You are a helpful assistant that helps people find information. about me."
+    ),
+    HumanMessagePromptTemplate.from_template(
+        "{name} Tell me about your objective and what you want to do"
+    ),
 ]
 prompt_chat = ChatPromptTemplate.from_messages(message_template)
 chat_response = prompt_chat.invoke({"name": "Abhishek"})
